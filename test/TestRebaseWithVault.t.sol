@@ -184,13 +184,9 @@ contract TestRebaseWithVault is Test {
         uint256 interestRateAfterTransaferUser = rebaseToken.getUserInterestRate(USER);
         uint256 interestRateAfterTransaferFriend = rebaseToken.getUserInterestRate(friend);
 
-
-        assertEq(interestRateBeforeTransferFriend,0);
-        assertEq(intrestBeforeTransaferUser,0);
-        assertEq(interestRateAfterTransaferFriend,baseInterestRate);
-        assertEq(interestRateAfterTransaferUser,baseInterestRate);
-
-
-        
+        assertEq(interestRateBeforeTransferFriend, 0);
+        assertEq(intrestBeforeTransaferUser, 0);
+        assertEq(interestRateAfterTransaferFriend, baseInterestRate);
+        assertEq(interestRateAfterTransaferUser, baseInterestRate);
     }
 }

@@ -6,14 +6,13 @@ import {RebaseToken} from "src/RebaseToken.sol";
 import {RebaseVault} from "src/Vault.sol";
 import {IRebaseToken} from "src/interfaces/IRebaseToken.sol";
 
+
 contract DeployRebaseToken is Script {
     function run(address _caller) external returns (RebaseToken) {
         return deployRebaseToken(_caller);
     }
 
-    function deployRebaseWithVault(
-        address _signer
-    ) public returns (RebaseToken, RebaseVault) {
+    function deployRebaseWithVault(address _signer) public returns (RebaseToken, RebaseVault) {
         RebaseVault rebaseVault;
         RebaseToken rebaseToken = deployRebaseToken(_signer);
         vm.startBroadcast(_signer);

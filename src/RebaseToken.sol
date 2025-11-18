@@ -87,10 +87,10 @@ uint256 constant INTEREST_RATE_DENOMINATOR = 1e18;
         emit AccumulatedInterestClaimed(_user, _pendingInterest);
     }
 
-    function mint(address _to, uint256 _amount) external onlyRole(MINT_AND_BURN_ROLE) {
+    function mint(address _to, uint256 _amount, uint256 _interest) external onlyRole(MINT_AND_BURN_ROLE) {
         if (_to == address(0)) revert RebaseToken__MintToZeroAddress();
         _mintAccuredIntrest(_to);
-        s_userInterestRate[_to] = s_InterestRate;
+        s_userInterestRate[_to] = _interest;
         _mint(_to, _amount);
 
         if (s_userLastAccured[msg.sender] == 0) {
@@ -142,7 +142,7 @@ uint256 constant INTEREST_RATE_DENOMINATOR = 1e18;
         return s_userInterestRate[_user];
     }
 
-    function getInterestRate() public view returns (uint256) {
+    function getInterestRate() external view returns (uint256) {
         return s_InterestRate;
     }
 

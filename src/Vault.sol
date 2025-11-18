@@ -18,7 +18,7 @@ contract RebaseVault {
     }
 
     function deposite() external payable {
-        i_RebaseToken.mint(msg.sender, msg.value);
+        i_RebaseToken.mint(msg.sender, msg.value,i_RebaseToken.getInterestRate());
         emit RebaseVault__Deposite(msg.sender, msg.value);
     }
 
